@@ -1,0 +1,50 @@
+<%- include('../partials/header') %>
+
+    <div class="container">
+        <h2>
+            <%= action==='edit' ? '✏️ แก้ไขข้อมูลผู้ขอเยียวยา' : '👤 ลงทะเบียนผู้ขอเยียวยา' %>
+        </h2>
+
+        <form method="POST"
+            action="<%= action === 'edit' ? '/claimants/' + claimant.id + '/edit' : '/claimants/new' %>">
+
+            <label>ชื่อ</label>
+            <input type="text" name="firstname" placeholder="กรอกชื่อ" value="<%= claimant ? claimant.firstname : '' %>"
+                required>
+
+            <label>นามสกุล</label>
+            <input type="text" name="lastname" placeholder="กรอกนามสกุล"
+                value="<%= claimant ? claimant.lastname : '' %>" required>
+
+            <label>อายุ</label>
+            <input type="number" name="age" placeholder="กรอกอายุ" min="1" max="120"
+                value="<%= claimant ? claimant.age : '' %>" required>
+
+            <label>ที่อยู่</label>
+            <input type="text" name="address" placeholder="กรอกที่อยู่" value="<%= claimant ? claimant.address : '' %>"
+                required>
+
+            <label>เบอร์โทรศัพท์</label>
+            <input type="text" name="phone" placeholder="กรอกเบอร์โทรศัพท์"
+                value="<%= claimant ? claimant.phone : '' %>" required>
+
+            <label>เลขบัตรประชาชน</label>
+            <input type="text" name="citizenId" placeholder="กรอกเลขบัตรประชาชน 13 หลัก" maxlength="13"
+                value="<%= claimant ? claimant.citizenId : '' %>" required>
+
+            <label>รายได้ต่อเดือน (บาท)</label>
+            <input type="number" name="income" placeholder="กรอกรายได้ต่อเดือน" min="0" step="0.01"
+                value="<%= claimant ? claimant.income : '' %>" required>
+
+            <div class="text-center mt-20">
+                <button type="submit">💾 <%= action==='edit' ? 'บันทึกการแก้ไข' : 'ลงทะเบียน' %></button>
+            </div>
+
+        </form>
+
+        <div class="nav-links mt-20">
+            <a href="/claimants">← กลับหน้ารายการผู้ขอเยียวยา</a>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>

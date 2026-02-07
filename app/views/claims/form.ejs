@@ -1,0 +1,43 @@
+<%- include('../partials/header') %>
+
+    <!DOCTYPE html>
+    <html>
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>ยื่นคำขอเยียวยา</title>
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+
+    <body>
+
+        <div class="container">
+            <h2>📝 แบบฟอร์มยื่นคำขอเยียวยา</h2>
+
+            <form method="POST" action="/claim/new">
+
+                <label>ชื่อ</label>
+                <input type="text" name="firstname" placeholder="กรอกชื่อ" required>
+
+                <label>นามสกุล</label>
+                <input type="text" name="lastname" placeholder="กรอกนามสกุล" required>
+
+                <label>รายได้ต่อเดือน (บาท)</label>
+                <input type="number" name="income" placeholder="กรอกรายได้ต่อเดือน" min="0" step="0.01" required>
+
+                <div class="text-center mt-20">
+                    <button type="submit">💰 คำนวณเงินเยียวยา</button>
+                </div>
+
+            </form>
+
+            <div class="nav-links mt-20">
+                <a href="/">← กลับหน้ารายการ</a>
+            </div>
+        </div>
+
+        <%- include('../partials/footer') %>
+    </body>
+
+    </html>

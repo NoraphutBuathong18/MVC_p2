@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เข้าสู่ระบบ</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .login-container {
+            max-width: 450px;
+            margin: 80px auto;
+        }
+
+        .login-form {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .error-message {
+            background: #ff7675;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .demo-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 0.9em;
+            border-left: 4px solid #667eea;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+        <div class="login-form">
+            <h2 style="margin-bottom: 30px;">🔐 เข้าสู่ระบบ</h2>
+
+            <% if (error==='invalid' ) { %>
+                <div class="error-message">
+                    ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง
+                </div>
+                <% } %>
+
+                    <form method="POST" action="/login">
+                        <label>ชื่อผู้ใช้</label>
+                        <input type="text" name="username" placeholder="กรอกชื่อผู้ใช้" required autofocus>
+
+                        <label>รหัสผ่าน</label>
+                        <input type="password" name="password" placeholder="กรอกรหัสผ่าน" required>
+
+                        <div class="text-center mt-20">
+                            <button type="submit">เข้าสู่ระบบ</button>
+                        </div>
+                    </form>
+
+                    <div class="demo-info">
+                        <strong>🔑 ข้อมูลสำหรับทดสอบ:</strong><br>
+                        ชื่อผู้ใช้: <code>admin</code><br>
+                        รหัสผ่าน: <code>admin123</code>
+                    </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

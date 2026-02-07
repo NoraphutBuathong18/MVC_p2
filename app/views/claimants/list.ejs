@@ -1,0 +1,65 @@
+<%- include('../partials/header') %>
+
+    <div class="container">
+        <h2>👥 รายการผู้ขอเยียวยา</h2>
+
+        <div class="nav-links">
+            <a href="/claimants/new" class="btn">+ ลงทะเบียนผู้ขอเยียวยาใหม่</a>
+        </div>
+
+        <hr>
+
+        <% if (claimants.length===0) { %>
+            <div class="empty-state">
+                <p>ยังไม่มีผู้ขอเยียวยาในระบบ</p>
+                <a href="/claimants/new" class="btn">เริ่มลงทะเบียน</a>
+            </div>
+            <% } else { %>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>รหัส</th>
+                            <th>ชื่อ - นามสกุล</th>
+                            <th>อายุ</th>
+                            <th>เลขบัตรประชาชน</th>
+                            <th>รายได้ (บาท)</th>
+                            <th>วันที่ลงทะเบียน</th>
+                            <th>จัดการ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% claimants.forEach(c=> { %>
+                            <tr>
+                                <td>
+                                    <%= c.id %>
+                                </td>
+                                <td>
+                                    <%= c.firstname %>
+                                        <%= c.lastname %>
+                                </td>
+                                <td>
+                                    <%= c.age %> ปี
+                                </td>
+                                <td>
+                                    <%= c.citizenId %>
+                                </td>
+                                <td>
+                                    <%= c.income.toLocaleString('th-TH') %>
+                                </td>
+                                <td>
+                                    <%= c.registeredDate %>
+                                </td>
+                                <td>
+                                    <a href="/claimants/<%= c.id %>/edit" style="margin-right: 10px;">✏️ แก้ไข</a>
+                                    <a href="/claimants/<%= c.id %>/delete"
+                                        onclick="return confirm('ต้องการลบข้อมูลนี้?')" style="color: #d63031;">🗑️
+                                        ลบ</a>
+                                </td>
+                            </tr>
+                            <% }) %>
+                    </tbody>
+                </table>
+                <% } %>
+    </div>
+
+    <%- include('../partials/footer') %>

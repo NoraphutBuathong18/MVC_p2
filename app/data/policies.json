@@ -1,0 +1,35 @@
+[
+    {
+        "policyNo": "POL001",
+        "policyName": "นโยบายเยียวยาผู้มีรายได้น้อย",
+        "description": "สำหรับผู้มีรายได้ต่อเดือนต่ำกว่า 6,500 บาท จะได้รับเงินเยียวยา 6,500 บาท",
+        "minIncome": 0,
+        "maxIncome": 6499,
+        "compensationType": "fixed",
+        "compensationAmount": 6500,
+        "category": "รายได้น้อย",
+        "effectiveDate": "2024-01-01"
+    },
+    {
+        "policyNo": "POL002",
+        "policyName": "นโยบายเยียวยาผู้มีรายได้ทั่วไป",
+        "description": "สำหรับผู้มีรายได้ต่อเดือน 6,500 - 50,000 บาท จะได้รับเงินเยียวยาเท่ากับรายได้ (สูงสุดไม่เกิน 20,000 บาท)",
+        "minIncome": 6500,
+        "maxIncome": 50000,
+        "compensationType": "equal_to_income",
+        "maxCompensation": 20000,
+        "category": "ทั่วไป",
+        "effectiveDate": "2024-01-01"
+    },
+    {
+        "policyNo": "POL003",
+        "policyName": "นโยบายเยียวยาผู้มีรายได้สูง",
+        "description": "สำหรับผู้มีรายได้ต่อเดือนมากกว่า 50,000 บาท จะได้รับเงินเยียวยา 1/5 ของรายได้ (สูงสุดไม่เกิน 20,000 บาท)",
+        "minIncome": 50001,
+        "maxIncome": 999999999,
+        "compensationType": "one_fifth",
+        "maxCompensation": 20000,
+        "category": "รายได้สูง",
+        "effectiveDate": "2024-01-01"
+    }
+]

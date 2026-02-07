@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>
+        <%= typeof pageTitle !=='undefined' ? pageTitle : 'ระบบจัดการเยียวยา' %>
+    </title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <% if (isAuthenticated) { %>
+        <nav
+            style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 15px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+            <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; gap: 25px;">
+                    <a href="/" style="color: white; font-weight: 500; text-decoration: none;">🏠 หน้าหลัก</a>
+                    <a href="/claimants" style="color: white; font-weight: 500; text-decoration: none;">👥
+                        ผู้ขอเยียวยา</a>
+                    <a href="/policies" style="color: white; font-weight: 500; text-decoration: none;">📜 นโยบาย</a>
+                    <a href="/claim/new" style="color: white; font-weight: 500; text-decoration: none;">➕ ยื่นคำขอ</a>
+                </div>
+                <div style="display: flex; gap: 15px; align-items: center;">
+                    <span style="color: white;">👤 <%= user ? user.username : '' %></span>
+                    <a href="/logout" style="color: white; font-weight: 500; text-decoration: none;">🚪 ออกจากระบบ</a>
+                </div>
+            </div>
+        </nav>
+        <% } %>

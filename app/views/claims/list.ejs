@@ -1,0 +1,81 @@
+<%- include('../partials/header') %>
+
+    <!DOCTYPE html>
+    <html>
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>รายการคำขอ</title>
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+
+    <body>
+
+        <div class="container">
+            <h2>📋 รายการคำขอเยียวยา</h2>
+
+            <div class="nav-links">
+                <a href="/claim/new" class="btn">+ ยื่นคำขอใหม่</a>
+            </div>
+
+            <hr>
+
+            <% if (claims.length===0) { %>
+                <div class="empty-state">
+                    <p>ยังไม่มีรายการคำขอเยียวยา</p>
+                    <a href="/claim/new" class="btn">เริ่มยื่นคำขอ</a>
+                </div>
+                <% } else { %>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ชื่อ - นามสกุล</th>
+                                <th>รายได้ (บาท)</th>
+                                <th>ประเภท</th>
+                                <th>เงินเยียวยา (บาท)</th>
+                                <th>วันที่</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% claims.forEach(c=> { %>
+                                <tr>
+                                    <td>
+                                        <%= c.firstname %>
+                                            <%= c.lastname %>
+                                    </td>
+                                    <td>
+                                        <%= c.income.toLocaleString('th-TH') %>
+                                    </td>
+                                    <td>
+                                        <% if (c.type==='รายได้น้อย' ) { %>
+                                            <span class="badge badge-low">
+                                                <%= c.type %>
+                                            </span>
+                                            <% } else if (c.type==='ทั่วไป' ) { %>
+                                                <span class="badge badge-normal">
+                                                    <%= c.type %>
+                                                </span>
+                                                <% } else { %>
+                                                    <span class="badge badge-high">
+                                                        <%= c.type %>
+                                                    </span>
+                                                    <% } %>
+                                    </td>
+                                    <td><strong>
+                                            <%= c.compensation.toLocaleString('th-TH') %>
+                                        </strong></td>
+                                    <td>
+                                        <%= c.date || '-' %>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                        </tbody>
+                    </table>
+                    <% } %>
+        </div>
+
+        <%- include('../partials/footer') %>
+    </body>
+
+    </html>
