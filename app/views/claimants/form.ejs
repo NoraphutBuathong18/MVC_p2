@@ -2,7 +2,7 @@
 
     <div class="container">
         <h2>
-            <%= action==='edit' ? '✏️ แก้ไขข้อมูลผู้ขอเยียวยา' : '👤 ลงทะเบียนผู้ขอเยียวยา' %>
+            <%= action==='edit' ? ' แก้ไขข้อมูลผู้ขอเยียวยา' : '👤 ลงทะเบียนผู้ขอเยียวยา' %>
         </h2>
 
         <form method="POST"
@@ -37,7 +37,9 @@
                 value="<%= claimant ? claimant.income : '' %>" required>
 
             <div class="text-center mt-20">
-                <button type="submit">💾 <%= action==='edit' ? 'บันทึกการแก้ไข' : 'ลงทะเบียน' %></button>
+                <button type="submit">
+                    <%= action==='edit' ? 'บันทึกการแก้ไข' : 'ลงทะเบียน' %>
+                </button>
             </div>
 
         </form>

@@ -1,6 +1,3 @@
-// Simple authentication controller
-// For demo purposes - uses hardcoded credentials
-
 const DEMO_USER = {
     username: 'admin',
     password: 'admin123'
